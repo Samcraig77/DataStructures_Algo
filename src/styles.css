@@ -1,3 +1,327 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+:root {
+  color-scheme: light dark;
+  --app-header-height: 61px;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  --canvas: light-dark(#f6f8fc, #0b1120);
+  --surface: light-dark(#ffffff, #111827);
+  --elevated: light-dark(#eef2ff, #1e293b);
+  --muted: light-dark(#f1f5f9, #172033);
+  --border-subtle: light-dark(#e2e8f0, #273449);
+  --border-strong: light-dark(#cbd5e1, #3b4c68);
+
+  --ink: light-dark(#0f172a, #f1f5f9);
+  --ink-secondary: light-dark(#334155, #cbd5e1);
+  --ink-muted: light-dark(#64748b, #94a3b8);
+
+  --accent: light-dark(#4f46e5, #818cf8);
+  --accent-strong: light-dark(#4338ca, #6366f1);
+  --accent-soft: light-dark(#e0e7ff, #1e1b4b);
+  --accent-ink: light-dark(#3730a3, #c7d2fe);
+
+  --success: light-dark(#059669, #34d399);
+  --success-soft: light-dark(#d1fae5, #064e3b);
+  --warning: light-dark(#d97706, #fbbf24);
+  --warning-soft: light-dark(#fef3c7, #451a03);
+  --danger: light-dark(#dc2626, #f87171);
+  --danger-soft: light-dark(#fee2e2, #450a0a);
+
+  --code-bg: light-dark(#f8fafc, #090e1a);
+  --code-line-active: light-dark(#e0e7ff, #1e293b);
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-muted: var(--muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --color-code-bg: var(--code-bg);
+  --color-code-line-active: var(--code-line-active);
+}
+
+html {
+  scroll-padding-top: calc(var(--app-header-height, 61px) + 4.5rem);
+}
+
+body {
+  min-height: 100dvh;
+  font-family:
+    'Inter',
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+code,
+pre,
+.font-mono {
+  font-family:
+    'JetBrains Mono',
+    'Cascadia Code',
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Consolas,
+    monospace;
+}
+
+/* Accessibility utilities */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Native <details>/<summary> accordion styling */
+.hint-accordion details {
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.hint-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  min-block-size: 44px;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::before {
+    content: '';
+    inline-size: 1em;
+    block-size: 1em;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z' clip-rule='evenodd'/%3E%3C/svg%3E")
+      no-repeat center / contain;
+    rotate: -90deg;
+  }
+
+  &:dir(rtl)::before {
+    rotate: 90deg;
+  }
+
+  details[open] > &::before {
+    rotate: 0deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      transition: rotate 0.2s ease;
+    }
+  }
+}
+
+.hint-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.hint-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hint-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Responsive accessible data table */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(680px, 78vh);
+  container-type: inline-size;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+
+.responsive-problems-table {
+  inline-size: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.responsive-problems-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: var(--muted);
+}
+
+.responsive-problems-table th,
+.responsive-problems-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  vertical-align: middle;
+}
+
+.responsive-problems-table tbody th {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+@container (width < 700px) {
+  .responsive-problems-table,
+  .responsive-problems-table thead,
+  .responsive-problems-table tbody,
+  .responsive-problems-table tr,
+  .responsive-problems-table th,
+  .responsive-problems-table td {
+    display: block;
+  }
+
+  .responsive-problems-table thead {
+    display: none;
+  }
+
+  .responsive-problems-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid var(--border-subtle);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .responsive-problems-table tbody th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background: var(--muted);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .responsive-problems-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 1rem;
+  }
+
+  .responsive-problems-table tbody td::before {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .responsive-problems-table tbody td:nth-child(2)::before {
+    content: var(--col-2, 'Companies') ': ';
+  }
+  .responsive-problems-table tbody td:nth-child(3)::before {
+    content: var(--col-3, 'Pattern') ': ';
+  }
+  .responsive-problems-table tbody td:nth-child(4)::before {
+    content: var(--col-4, 'Difficulty') ': ';
+  }
+  .responsive-problems-table tbody td:nth-child(5)::before {
+    content: var(--col-5, 'Mastery') ': ';
+  }
+  .responsive-problems-table tbody td:nth-child(6)::before {
+    content: var(--col-6, 'Next Review') ': ';
+  }
+  .responsive-problems-table tbody td:nth-child(7)::before {
+    content: var(--col-7, 'Action') ': ';
+  }
+}
+
+/* Foundations pinned language selector (progressive scroll-state enhancement) */
+.foundations-page {
+  overflow-anchor: none;
+}
+
+.foundations-lang-sticky {
+  position: sticky;
+  inset-block-start: var(--app-header-height, 61px);
+  z-index: 20;
+  container-type: scroll-state;
+  container-name: foundations-lang-bar;
+}
+
+.foundations-lang-bar {
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+@container foundations-lang-bar scroll-state(stuck: block-start) {
+  .foundations-lang-bar {
+    background: color-mix(in srgb, var(--surface) 98%, transparent);
+    border-color: var(--accent);
+    box-shadow: 0 10px 24px -10px rgb(15 23 42 / 0.25);
+  }
+}
