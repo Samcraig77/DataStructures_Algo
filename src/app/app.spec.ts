@@ -19,12 +19,13 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render AlgoLens primary navigation', async () => {
+  it('should render AlgoPane primary navigation and SVG logo', async () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('header')?.textContent).toContain('AlgoLens');
+    expect(compiled.querySelector('header')?.textContent).toContain('AlgoPane');
+    expect(compiled.querySelector('header a svg')).not.toBeNull();
     expect(compiled.querySelector('nav')?.textContent).toContain('Problems');
   });
 

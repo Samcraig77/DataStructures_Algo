@@ -538,10 +538,10 @@ export class SystemDesignWorkspaceComponent {
       untracked(() => {
         this.stopTimer();
         if (!t) {
-          this.titleService.setTitle('Topic Not Found | AlgoLens');
+          this.titleService.setTitle('Topic Not Found | AlgoPane');
           return;
         }
-        this.titleService.setTitle(`${t.title} | System Design | AlgoLens`);
+        this.titleService.setTitle(`${t.title} | System Design | AlgoPane`);
         this.activeTab.set('architecture');
         this.stageIndex.set(0);
         this.flowStepIndex.set(0);

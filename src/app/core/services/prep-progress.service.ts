@@ -10,7 +10,8 @@ import { SystemDesignMastery, SystemDesignProgress } from '../models/system-desi
 export const BEHAVIORAL_TOTAL = 18;
 export const SYSTEM_DESIGN_TOTAL = 8;
 
-const PREP_STORAGE_KEY = 'algolens-prep-v1';
+const PREP_STORAGE_KEY = 'algopane-prep-v1';
+const LEGACY_PREP_STORAGE_KEY = 'algolens-prep-v1';
 
 export interface PrepPersistedState {
   stories: StarStory[];
@@ -301,7 +302,12 @@ export class PrepProgressService {
 
   private loadFromStorage(): PrepPersistedState {
     try {
-      const raw = localStorage.getItem(PREP_STORAGE_KEY);
+      let raw = localStorage.getItem(PREP_STORAGE_KEY);
+      let migrated = false;
+      if (!raw) {
+        raw = localStorage.getItem(LEGACY_PREP_STORAGE_KEY);
+        migrated = Boolean(raw);
+      }
       if (!raw) {
         return {
           stories: SAMPLE_STORIES.map((s) => ({ ...s, themes: [...s.themes] })),
@@ -310,7 +316,7 @@ export class PrepProgressService {
         };
       }
       const parsed = JSON.parse(raw) as Partial<PrepPersistedState>;
-      return {
+      const next: PrepPersistedState = {
         stories: Array.isArray(parsed.stories) ? parsed.stories : [],
         behavioralProgress:
           parsed.behavioralProgress && typeof parsed.behavioralProgress === 'object'
@@ -321,6 +327,10 @@ export class PrepProgressService {
             ? parsed.systemDesignProgress
             : {},
       };
+      if (migrated) {
+        this.saveToStorage(next);
+      }
+      return next;
     } catch {
       return {
         stories: SAMPLE_STORIES.map((s) => ({ ...s, themes: [...s.themes] })),

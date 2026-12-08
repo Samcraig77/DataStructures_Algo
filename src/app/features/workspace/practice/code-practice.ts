@@ -17,7 +17,8 @@ import { DS_CREATION_SNIPPETS } from './ds-runtime-harness';
 import { getPracticeChallenge } from './practice-challenges.data';
 import { CodeRunResult, PracticeLanguage } from './practice.model';
 
-const CODE_DRAFTS_STORAGE_KEY = 'algolens-code-drafts-v1';
+const CODE_DRAFTS_STORAGE_KEY = 'algopane-code-drafts-v1';
+const LEGACY_CODE_DRAFTS_STORAGE_KEY = 'algolens-code-drafts-v1';
 
 const PRACTICE_LANG_LABELS: Record<PracticeLanguage, string> = {
   javascript: 'JavaScript (Live Tests)',
@@ -449,22 +450,35 @@ export class CodePracticeComponent {
     this.markedSolo.set(true);
   }
 
-  private readDraft(problemId: string, lang: PracticeLanguage): string | null {
+  private readAllDrafts(): Record<string, string> {
     try {
       const raw = localStorage.getItem(CODE_DRAFTS_STORAGE_KEY);
-      if (!raw) return null;
-      const parsed = JSON.parse(raw) as Record<string, string>;
-      const val = parsed[`${problemId}::${lang}`];
-      return typeof val === 'string' ? val : null;
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, string>;
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      }
+      const legacyRaw = localStorage.getItem(LEGACY_CODE_DRAFTS_STORAGE_KEY);
+      if (!legacyRaw) return {};
+      const parsedLegacy = JSON.parse(legacyRaw) as Record<string, string>;
+      if (parsedLegacy && typeof parsedLegacy === 'object') {
+        localStorage.setItem(CODE_DRAFTS_STORAGE_KEY, JSON.stringify(parsedLegacy));
+        return parsedLegacy;
+      }
+      return {};
     } catch {
-      return null;
+      return {};
     }
+  }
+
+  private readDraft(problemId: string, lang: PracticeLanguage): string | null {
+    const parsed = this.readAllDrafts();
+    const val = parsed[`${problemId}::${lang}`];
+    return typeof val === 'string' ? val : null;
   }
 
   private saveDraft(problemId: string, lang: PracticeLanguage, value: string): void {
     try {
-      const raw = localStorage.getItem(CODE_DRAFTS_STORAGE_KEY);
-      const parsed = raw ? (JSON.parse(raw) as Record<string, string>) : {};
+      const parsed = this.readAllDrafts();
       parsed[`${problemId}::${lang}`] = value;
       localStorage.setItem(CODE_DRAFTS_STORAGE_KEY, JSON.stringify(parsed));
     } catch {
@@ -474,9 +488,7 @@ export class CodePracticeComponent {
 
   private removeDraft(problemId: string, lang: PracticeLanguage): void {
     try {
-      const raw = localStorage.getItem(CODE_DRAFTS_STORAGE_KEY);
-      if (!raw) return;
-      const parsed = JSON.parse(raw) as Record<string, string>;
+      const parsed = this.readAllDrafts();
       delete parsed[`${problemId}::${lang}`];
       localStorage.setItem(CODE_DRAFTS_STORAGE_KEY, JSON.stringify(parsed));
     } catch {

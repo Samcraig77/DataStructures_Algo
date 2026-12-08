@@ -8,7 +8,8 @@ import {
 } from '../models/progress.model';
 import { ProblemBankService } from './problem-bank.service';
 
-const PROGRESS_STORAGE_KEY = 'algolens-progress-v1';
+const PROGRESS_STORAGE_KEY = 'algopane-progress-v1';
+const LEGACY_PROGRESS_STORAGE_KEY = 'algolens-progress-v1';
 
 const EMPTY_REFLECTION: UnderstandingReflection = {
   identifiedPattern: '',
@@ -252,7 +253,7 @@ export class ProgressService {
     try {
       const parsed = JSON.parse(raw) as Partial<StudyExportPayload>;
       if (parsed.version !== 1 || !parsed.progress || typeof parsed.progress !== 'object') {
-        return { ok: false, error: 'Invalid backup format. Expected AlgoLens v1 JSON export.' };
+        return { ok: false, error: 'Invalid backup format. Expected AlgoPane v1 JSON export.' };
       }
 
       const next: Record<string, ProblemProgress> = {};
@@ -301,9 +302,18 @@ export class ProgressService {
   private loadFromStorage(): Record<string, ProblemProgress> {
     try {
       const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
-      if (!raw) return {};
-      const parsed = JSON.parse(raw) as Record<string, ProblemProgress>;
-      return parsed && typeof parsed === 'object' ? parsed : {};
+      if (raw) {
+        const parsed = JSON.parse(raw) as Record<string, ProblemProgress>;
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      }
+      const legacyRaw = localStorage.getItem(LEGACY_PROGRESS_STORAGE_KEY);
+      if (!legacyRaw) return {};
+      const parsedLegacy = JSON.parse(legacyRaw) as Record<string, ProblemProgress>;
+      if (parsedLegacy && typeof parsedLegacy === 'object') {
+        this.saveToStorage(parsedLegacy);
+        return parsedLegacy;
+      }
+      return {};
     } catch {
       return {};
     }

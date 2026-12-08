@@ -374,7 +374,7 @@ export class DashboardComponent {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `algolens-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `algopane-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
     this.backupStatus.set('Exported DSA, Behavioral, and System Design backup JSON.');

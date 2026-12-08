@@ -464,11 +464,11 @@ export class WorkspaceComponent {
       const p = this.problem();
       untracked(() => {
         if (!p) {
-          this.titleService.setTitle('Problem Not Found | AlgoLens');
+          this.titleService.setTitle('Problem Not Found | AlgoPane');
           return;
         }
 
-        this.titleService.setTitle(`${p.title} | AlgoLens`);
+        this.titleService.setTitle(`${p.title} | AlgoPane`);
         this.patternRevealed.set(false);
         this.approach.set('optimal');
         this.customInputError.set('');

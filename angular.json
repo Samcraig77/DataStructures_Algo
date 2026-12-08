@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "dsa-visualizer": {
+    "algopane": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -54,10 +54,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "dsa-visualizer:build:production"
+              "buildTarget": "algopane:build:production"
             },
             "development": {
-              "buildTarget": "dsa-visualizer:build:development"
+              "buildTarget": "algopane:build:development"
             }
           },
           "defaultConfiguration": "development"

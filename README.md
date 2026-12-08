@@ -1,59 +1,43 @@
-# DsaVisualizer
+<p align="center">
+  <img src="public/algopane-logo.svg" alt="AlgoPane — Visual SWE Interview Studio" width="280" />
+</p>
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+# AlgoPane
 
-## Development server
+**Visual DSA, Live Code Practice, Behavioral & System Design Studio** built for Junior Software Engineer interview preparation (targeting Google, Microsoft, and Amazon).
 
-To start a local development server, run:
+AlgoPane focuses on **visualizing algorithm state changes**, **predicting transitions before stepping**, and **building data structures from scratch** rather than memorizing and copy-pasting solutions.
 
-```bash
-ng serve
-```
+## Key Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **36 Interactive Algorithm Visualizers**: Step-by-step playback across Arrays/Pointers, Stacks/Queues, Linked Lists, Binary Trees/Heaps, Graphs/Grids, Dynamic Programming, and Intervals with Predict Mode prompts, Brute vs. Optimal comparisons, and synced Pseudocode, TypeScript, JavaScript, and Python line highlighting.
+- **In-Browser Code Practice Lab**: Guided Scaffolds vs. Blank Interview Mode templates for all 36 problems, `localStorage` draft saving, pre-injected runtime helpers (`ListNode`, `TreeNode`, `GraphNode`, `MinHeap`), and a Blob Web Worker JavaScript test runner with infinite-loop protection.
+- **DS & Algorithms Foundations Guide (`/foundations`)**: Plain-English definitions, Big-O trade-offs, and from-scratch creation code in TypeScript, JavaScript, and Python for 8 core data structures and 10 core patterns.
+- **Understanding Journal & Spaced Repetition**: Track pattern recognition, core invariants, time/space analysis, edge cases, and review intervals locally with JSON backup/restore.
+- **Behavioral Interview Studio (`/behavioral`)**: 18 Google, Microsoft, and Amazon questions, 2-minute spoken pacing timer, and a STAR-L Story Bank with an 8-theme coverage matrix.
+- **System Design Studio (`/system-design`)**: 8 interactive multi-stage (MVP → Growth → Scale) architectures with request-flow playback, trade-off predictions, API/schema breakdowns, and building-block cheat sheets.
 
-## Code scaffolding
+## Tech Stack
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular 22** (zoneless standalone components + Signals)
+- **Tailwind CSS v4** (`light-dark()` semantic theming)
+- **Vitest** + `@angular/build`
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Getting Started
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Open `http://localhost:4200/` in your browser.
 
-## Running unit tests
+### Scripts
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- `npm start` — Start local dev server (`ng serve`)
+- `npm test` — Run unit & integration tests (`ng test`)
+- `npm run build` — Build production bundle to `dist/algopane` (`ng build`)
 
-```bash
-ng test
-```
+## Contributing
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Contributions are welcome—whether adding new trace visualizers, refining edge-case test suites, improving accessibility, or expanding Foundations examples. Please run `npm test -- --watch=false` and `npm run build` before opening a pull request.

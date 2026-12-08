@@ -64,4 +64,30 @@ describe('PrepProgressService (Behavioral & System Design)', () => {
     expect(service.stories().length).toBe(2);
     expect(service.getSystemDesignProgress('url-shortener').mastery).toBe('interview-ready');
   });
+
+  it('migrates legacy algolens-prep-v1 storage into algopane-prep-v1', () => {
+    localStorage.clear();
+    localStorage.setItem(
+      'algolens-prep-v1',
+      JSON.stringify({
+        stories: [],
+        behavioralProgress: {
+          'amz-ownership': {
+            questionId: 'amz-ownership',
+            linkedStoryId: null,
+            status: 'ready',
+            notes: 'Migrated',
+            lastPracticedAt: null,
+          },
+        },
+        systemDesignProgress: {},
+      })
+    );
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const migrated = TestBed.inject(PrepProgressService);
+    expect(migrated.getBehavioralProgress('amz-ownership').status).toBe('ready');
+    expect(localStorage.getItem('algopane-prep-v1')).toContain('Migrated');
+  });
 });

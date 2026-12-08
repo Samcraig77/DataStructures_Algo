@@ -73,4 +73,37 @@ describe('ProgressService & Spaced Repetition', () => {
     expect(service.getProgress('two-sum').mastery).toBe('solved-solo');
     expect(firstTimestamp).not.toBeNull();
   });
+
+  it('migrates legacy algolens-progress-v1 storage into algopane-progress-v1', () => {
+    localStorage.clear();
+    localStorage.setItem(
+      'algolens-progress-v1',
+      JSON.stringify({
+        'two-sum': {
+          problemId: 'two-sum',
+          mastery: 'can-explain',
+          confidence: 5,
+          reviewCount: 2,
+          lastStudiedAt: '2026-12-01T00:00:00.000Z',
+          nextReviewAt: null,
+          predictionsCorrect: 3,
+          predictionsTotal: 3,
+          reflection: {
+            identifiedPattern: 'Hash Map',
+            intuitionNotes: 'Complement lookup',
+            invariantNotes: 'Seen holds past indices',
+            complexityTime: 'O(n)',
+            complexitySpace: 'O(n)',
+            checkedEdgeCases: [],
+          },
+        },
+      })
+    );
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({});
+    const migrated = TestBed.inject(ProgressService);
+    expect(migrated.getProgress('two-sum').mastery).toBe('can-explain');
+    expect(localStorage.getItem('algopane-progress-v1')).toContain('can-explain');
+  });
 });

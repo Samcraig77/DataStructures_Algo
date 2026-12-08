@@ -7,14 +7,81 @@
   >
     <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
       <div class="flex items-center gap-6">
-        <a routerLink="/" class="flex items-center gap-2 font-extrabold tracking-tight text-ink">
-          <span
+        <a routerLink="/" class="flex items-center gap-2.5 font-extrabold tracking-tight text-ink">
+          <svg
             aria-hidden="true"
-            class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-black text-white"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 64 64"
+            fill="none"
+            class="h-8 w-8 shrink-0"
           >
-            A
-          </span>
-          <span class="text-lg">AlgoLens</span>
+            <defs>
+              <linearGradient
+                id="nav-algopane-bg"
+                x1="8"
+                y1="6"
+                x2="56"
+                y2="58"
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%" stop-color="#4f46e5" />
+                <stop offset="55%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#0ea5e9" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#nav-algopane-bg)" />
+            <rect
+              x="5.5"
+              y="5.5"
+              width="53"
+              height="53"
+              rx="13.5"
+              stroke="#ffffff"
+              stroke-opacity="0.28"
+              stroke-width="1.5"
+            />
+            <line
+              x1="8"
+              y1="22"
+              x2="56"
+              y2="22"
+              stroke="#ffffff"
+              stroke-opacity="0.24"
+              stroke-width="1.5"
+            />
+            <rect
+              x="15"
+              y="37.5"
+              width="34"
+              height="7"
+              rx="3.5"
+              fill="#ffffff"
+              fill-opacity="0.18"
+              stroke="#34d399"
+              stroke-opacity="0.8"
+              stroke-width="1.2"
+            />
+            <path
+              d="M19 49L32 27L45 49"
+              stroke="#ffffff"
+              stroke-width="3.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <line
+              x1="23.5"
+              y1="41"
+              x2="40.5"
+              y2="41"
+              stroke="#ffffff"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <circle cx="19" cy="49" r="3.4" fill="#e0e7ff" />
+            <circle cx="45" cy="49" r="3.4" fill="#e0e7ff" />
+            <circle cx="32" cy="27" r="3.8" fill="#34d399" stroke="#ffffff" stroke-width="1.6" />
+          </svg>
+          <span class="text-lg">AlgoPane</span>
         </a>
 
         <nav aria-label="Primary" class="flex items-center gap-1 sm:gap-2">
