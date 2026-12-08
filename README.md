@@ -25,6 +25,11 @@ AlgoPane focuses on **visualizing algorithm state changes**, **predicting transi
 
 ## Getting Started
 
+### Prerequisites
+
+- **Node.js**: `^22.22.3`, `^24.15.0`, or `>=26.0.0` (Node `24` is pinned in `.node-version`)
+- **npm**: `>=8.0.0` (`npm@11.11.1` specified via `packageManager` in `package.json`)
+
 ```bash
 npm install
 npm start
